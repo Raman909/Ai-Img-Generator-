@@ -15,8 +15,12 @@ function App(){
   const [prompt, setprompt] = useState("")
   const [history, sethistory] = useState([]);
   const [loading,setloading] = useState(false)
+  const [showPassword, setShowPassword] = useState(false);
+  const [loggingIn, setLoggingIn] = useState(false);
+  const [registering, setRegistering] = useState(false);
   const login = async () => {
     try{
+      setLoggingIn(true);
       const response = await api.post("/login",{
         email,
         password
@@ -32,11 +36,14 @@ function App(){
         error.response?.data?.detail || "login failed"
       );
 
+    } finally {
+      setLoggingIn(false);
     }
-    
+
   };
   const register = async () => {
     try {
+      setRegistering(true);
       await api.post("/register",{
         email,
         password
@@ -46,6 +53,8 @@ function App(){
       alert(
         error.response?.data?.detail || "registration failed"
       );
+    } finally {
+      setRegistering(false);
     }
   };
   const loadChats = async () => {
@@ -150,19 +159,28 @@ function App(){
         setEmail(event.target.value)
         }
       />
-      <input
-      type="password"
-        placeholder="Password"
-        value={password}
-        onChange={(event) => 
-        setpassword(event.target.value)
-        }
-      />
-      <button onClick={login}>
-      login
+      <div className="password-field">
+        <input
+        type={showPassword ? "text" : "password"}
+          placeholder="Password"
+          value={password}
+          onChange={(event) =>
+          setpassword(event.target.value)
+          }
+        />
+        <button
+          type="button"
+          className="toggle-password"
+          onClick={() => setShowPassword(!showPassword)}
+        >
+          {showPassword ? "Hide" : "Show"}
+        </button>
+      </div>
+      <button onClick={login} disabled={loggingIn || registering}>
+      {loggingIn ? "Logging in..." : "login"}
       </button>
-      <button onClick={register}>
-      Register
+      <button onClick={register} disabled={loggingIn || registering}>
+      {registering ? "Registering..." : "Register"}
       </button>
       </div>
     );
