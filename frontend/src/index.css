@@ -65,19 +65,19 @@ input {
 .password-field input {
   margin: 0;
   width: 100%;
-  padding-right: 36px;
+  padding-left: 30px;
 }
 
 .toggle-password {
   position: absolute;
   top: 50%;
-  right: 2px;
+  left: 2px;
   transform: translateY(-50%);
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 22px;
+  height: 22px;
   padding: 0;
   border: none;
   border-radius: 4px;
