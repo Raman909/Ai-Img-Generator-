@@ -1,0 +1,60 @@
+body{
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+
+}
+.auth{
+  width: 300px;
+  margin: 100px auto;
+
+}
+input,
+button{
+  padding: 10px;
+  margin: 5px;
+
+}
+.app{
+  display: flex;
+
+}
+aside{
+  width: 250px;
+  padding: 20px;
+  background: #eee;
+  min-height: 100vh;
+
+}
+main{
+  flex: 1;
+  padding: 20px;
+
+}
+.generator{
+  display: flex;
+
+}
+.history{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.image-card{
+  width: 250px;
+
+}
+.image-card img {
+  width: 100%;
+
+}
+@media (max-width: 600px){
+  .app {
+    display: block;
+
+  }
+  aside{
+    width: auto;
+
+    min-height: auto;
+  }
+}
