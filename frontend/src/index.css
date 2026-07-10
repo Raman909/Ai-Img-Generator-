@@ -65,23 +65,29 @@ input {
 .password-field input {
   margin: 0;
   width: 100%;
-  padding-right: 55px;
+  padding-right: 36px;
 }
 
 .toggle-password {
   position: absolute;
   top: 50%;
-  right: 4px;
+  right: 2px;
   transform: translateY(-50%);
-  padding: 4px 8px;
-  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
   border: none;
+  border-radius: 4px;
   background: transparent;
-  color: #555;
+  color: #777;
 }
 
 .toggle-password:hover {
   background: #eee;
+  color: #333;
 }
 
 .auth button {
